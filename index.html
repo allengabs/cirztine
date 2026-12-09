@@ -1,158 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday!</title>
+<title>Happy Birthday Cirztine!</title>
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
-  body {
-    background: linear-gradient(135deg, #ff9a9e, #fecfef, #fecfef, #a18cd1);
-    background-size: 400% 400%;
-    animation: bgMove 8s ease infinite;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    text-align: center;
-    padding: 20px;
-  }
-  @keyframes bgMove {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
-  /* ENVELOPE / TAP SCREEN */
-  #openScreen {
-    background: white;
-    padding: 35px 25px;
-    border-radius: 25px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-    max-width: 350px;
-    width: 100%;
-    cursor: pointer;
-  }
-  #openScreen h1 { font-size: 28px; margin-bottom: 10px; }
-  #openScreen p { color: #666; margin-bottom: 20px; }
-  .gift { font-size: 90px; animation: bounce 1s infinite; display: block; }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-  }
-  .tap-btn {
-    background: #ff5e8a;
-    color: white;
-    border: none;
-    padding: 14px 30px;
-    font-size: 18px;
-    font-weight: bold;
-    border-radius: 50px;
-    margin-top: 15px;
-  }
-
-  /* MAIN BIRTHDAY SCREEN */
-  #mainScreen { display: none; max-width: 400px; width: 100%; }
-  .card {
-    background: rgba(255,255,255,0.95);
-    padding: 30px 20px;
-    border-radius: 25px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-  }
-  .balloons { font-size: 45px; letter-spacing: 5px; }
-  .title {
-    font-size: 38px;
-    color: #ff5e8a;
-    line-height: 1.1;
-    margin: 15px 0 5px;
-  }
-  .name {
-    font-size: 30px;
-    color: #6a2fd1;
-    margin-bottom: 15px;
-  }
-  .cake { font-size: 80px; margin: 10px 0; }
-  .message {
-    font-size: 16px;
-    line-height: 1.6;
-    color: #444;
-    background: #fff0f5;
-    padding: 15px;
-    border-radius: 15px;
-    margin: 15px 0;
-  }
-  .from { font-size: 14px; color: #888; margin-top: 10px; }
-  .confetti {
-    position: fixed;
-    top: -10px;
-    font-size: 20px;
-    animation: fall linear infinite;
-    z-index: 999;
-  }
-  @keyframes fall {
-    to { transform: translateY(110vh) rotate(360deg); }
-  }
-  .btn-again {
-    background: #6a2fd1;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 50px;
-    margin-top: 15px;
-    font-weight: bold;
-  }
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:linear-gradient(135deg,#ff9a9e,#fecfef,#a18cd1);min-height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;padding:20px;overflow:hidden}
+#openScreen{background:white;padding:35px 25px;border-radius:25px;box-shadow:0 20px 40px rgba(0,0,0,.2);max-width:350px;width:100%;cursor:pointer}
+.gift{font-size:90px;animation:bounce 1s infinite;display:block}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.tap-btn{background:#ff5e8a;color:white;border:none;padding:14px 30px;font-size:18px;font-weight:bold;border-radius:50px;margin-top:15px}
+#mainScreen{display:none;max-width:400px;width:100%}
+.card{background:white;padding:30px 20px;border-radius:25px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.title{font-size:38px;color:#ff5e8a;margin:15px 0 5px}
+.name{font-size:30px;color:#6a2fd1;margin-bottom:15px}
+.cake{font-size:80px}
+.message{font-size:16px;line-height:1.6;color:#444;background:#fff0f5;padding:15px;border-radius:15px;margin:15px 0}
+.confetti{position:fixed;top:-10px;animation:fall linear infinite;z-index:999}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 </style>
 </head>
 <body>
-
-<!-- SCREEN 1: TAP TO OPEN -->
 <div id="openScreen" onclick="openGift()">
-  <span class="gift">🎁</span>
-  <h1>You have a surprise!</h1>
-  <p>Someone sent you a birthday greeting 💌</p>
-  <button class="tap-btn">Tap to Open ❤️</button>
+<span class="gift">🎁</span>
+<h1>You have a surprise!</h1>
+<p>Someone sent you a birthday greeting 💌</p>
+<button class="tap-btn">Tap to Open ❤️</button>
 </div>
-
-<!-- SCREEN 2: BIRTHDAY GREETING -->
 <div id="mainScreen">
-  <div class="card">
-    <div class="balloons">🎈 🎈 🎈</div>
-    <div class="title">Happy<br>Birthday!</div>
-    <div class="name">🎂 Your Name Here 🎂</div>
-    <div class="cake">🎂</div>
-    <div class="message">
-      Happy Birthday! 🎉<br><br>
-      Wishing you all the best in life, good health, and more blessings to come.
-      Stay happy, stay pretty, and enjoy your special day!<br><br>
-      Have the best birthday ever! 🥳💖
-    </div>
-    <p class="from">- From Allen -</p>
-    <button class="btn-again" onclick="makeConfetti()">More Confetti 🎊</button>
-  </div>
+<div class="card">
+<div style="font-size:45px">🎈 🎈 🎈</div>
+<div class="title">Happy<br>Birthday!</div>
+<div class="name">🎂 Cirztine 🎂</div>
+<div class="cake">🎂</div>
+<div class="message">
+Happy Birthday, Cirztine! 🎉<br><br>
+Wishing you all the best, good health, and more blessings to come. Stay happy, stay pretty, and enjoy your special day! 🥳💖
 </div>
-
+<p style="color:#888">- From Allen -</p>
+</div>
+</div>
 <script>
-function openGift() {
-  document.getElementById('openScreen').style.display = 'none';
-  document.getElementById('mainScreen').style.display = 'block';
-  makeConfetti();
-  setInterval(makeConfetti, 2500);
-}
-function makeConfetti() {
-  const emojis = ['🎉','🎊','💖','✨','🎈','🧁','⭐'];
-  for(let i=0; i<40; i++) {
-    const c = document.createElement('div');
-    c.className = 'confetti';
-    c.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
-    c.style.left = Math.random()*100 + 'vw';
-    c.style.animationDuration = (Math.random()*2 + 2) + 's';
-    c.style.fontSize = (Math.random()*15 + 15) + 'px';
-    document.body.appendChild(c);
-    setTimeout(()=>{ c.remove(); }, 4000);
-  }
-}
+function openGift(){document.getElementById('openScreen').style.display='none';document.getElementById('mainScreen').style.display='block';makeConfetti();setInterval(makeConfetti,2500)}
+function makeConfetti(){const e=['🎉','🎊','💖','✨','🎈','🧁','⭐'];for(let i=0;i<40;i++){const c=document.createElement('div');c.className='confetti';c.innerHTML=e[Math.floor(Math.random()*e.length)];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(Math.random()*2+2)+'s';c.style.fontSize=(Math.random()*15+15)+'px';document.body.appendChild(c);setTimeout(()=>{c.remove()},4000)}}
 </script>
-
 </body>
 </html>
