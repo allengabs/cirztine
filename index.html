@@ -1,49 +1,190 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Cirztine!</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday Christine Irish!</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:linear-gradient(135deg,#ff9a9e,#fecfef,#a18cd1);min-height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;padding:20px;overflow:hidden}
-#openScreen{background:white;padding:35px 25px;border-radius:25px;box-shadow:0 20px 40px rgba(0,0,0,.2);max-width:350px;width:100%;cursor:pointer}
-.gift{font-size:90px;animation:bounce 1s infinite;display:block}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
-.tap-btn{background:#ff5e8a;color:white;border:none;padding:14px 30px;font-size:18px;font-weight:bold;border-radius:50px;margin-top:15px}
-#mainScreen{display:none;max-width:400px;width:100%}
-.card{background:white;padding:30px 20px;border-radius:25px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
-.title{font-size:38px;color:#ff5e8a;margin:15px 0 5px}
-.name{font-size:30px;color:#6a2fd1;margin-bottom:15px}
-.cake{font-size:80px}
-.message{font-size:16px;line-height:1.6;color:#444;background:#fff0f5;padding:15px;border-radius:15px;margin:15px 0}
-.confetti{position:fixed;top:-10px;animation:fall linear infinite;z-index:999}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#F3EAD8;font-family:Georgia,serif}
+  body{display:flex;justify-content:center;align-items:center}
+  .screen{display:flex;width:100vw;height:100dvh;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;position:fixed;inset:0;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .9s ease, transform .9s ease;transform:scale(1.02);will-change:opacity,transform}
+  .screen.active{opacity:1;pointer-events:auto;transform:scale(1);z-index:10}
+  #s1{background:#F3EAD8}   
+  .env-wrap{position:relative;width:280px;height:190px;cursor:pointer;transform:scale(1.2)}
+  .env-body{position:absolute;bottom:0;left:0;width:280px;height:160px;background:#EFE3C6;border-radius:8px;box-shadow:0 15px 35px rgba(0,0,0,.18);overflow:hidden;z-index:2}
+  .env-flap{position:absolute;top:0;left:0;width:280px;height:105px;background:#F7EEDD;clip-path:polygon(0 0,100% 0,50% 100%);z-index:3;transition:transform .6s ease;transform-origin:top;border-bottom:1px solid #E8D5A8}
+  .env-wrap.open .env-flap{transform:rotateX(180deg)}
+  .env-seal{position:absolute;top:82px;left:50%;transform:translateX(-50%);width:28px;height:28px;background:#C9A8D8;border-radius:50%;z-index:5;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+  .tap-open{font-style:italic;color:#B84A6A;font-size:16px;margin-top:45px}
+  .more-btn{position:fixed;left:16px;bottom:18px;background:#F9D5E0;color:#5a3a3a;border:none;padding:12px 18px;border-radius:20px;font-size:13px;display:flex;align-items:center;gap:8px;box-shadow:0 5px 15px rgba(0,0,0,.1);cursor:pointer;z-index:50}
+  .more-btn span{width:24px;height:24px;background:#B84A6A;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+  #s2{background:#F3EAD8;padding:0}
+  .bloom-video{width:100vw;height:100dvh;object-fit:cover;position:absolute;inset:0;opacity:1;transition:opacity 1s ease;will-change:opacity}
+  .bloom-video.fading{opacity:0}
+  .fade-overlay{position:absolute;inset:0;background:#F3EAD8;opacity:0;pointer-events:none;transition:opacity 1s ease;z-index:20}
+  .fade-overlay.show{opacity:1}
+  #s3{background:#F3EAD8;justify-content:flex-start;overflow-y:auto}
+  .songs-content{position:relative;z-index:2;width:100%;max-width:520px;padding:26px 22px 40px;text-align:left;margin:auto;opacity:0;transform:translateY(20px);transition:opacity .9s ease .2s, transform .9s ease .2s}
+  .screen.active .songs-content{opacity:1;transform:translateY(0)}
+  .top-small{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#555}
+  .songs-content h1{font-size:36px;font-weight:normal;margin:4px 0 2px;color:#222;line-height:1.05}
+  .songs-content h1 b{color:#B84A6A}
+  .subtitle{font-style:italic;color:#777;font-size:14px;margin-bottom:14px}
+  .old-paper{
+    position:relative;
+    background:#FFF8E1;
+    background-image:
+      repeating-linear-gradient(transparent, transparent 27px, rgba(139,115,85,.12) 28px),
+      radial-gradient(ellipse at 20% 20%, rgba(180,140,80,.12), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(180,140,80,.15), transparent 50%);
+    border:1px solid #D9C89A;
+    padding:22px 20px 18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.18), inset 0 0 30px rgba(180,140,80,.12);
+    clip-path:polygon(2% 0%, 98% 1%, 100% 3%, 99% 97%, 97% 100%, 3% 99%, 0% 96%, 1% 4%);
+    transform:rotate(-.8deg);
+  }
+  .old-paper:before{content:'';position:absolute;top:10px;left:10px;right:10px;bottom:10px;border:1px dashed rgba(139,115,85,.35);pointer-events:none}
+  .old-paper .paper-top{font-family:'Courier New',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8a7a5a;text-align:center;border-bottom:1px solid rgba(139,115,85,.3);padding-bottom:8px;margin-bottom:12px}
+  .old-paper h3{font-family:'Courier New',monospace;font-size:17px;color:#4a3a2a;text-align:center;font-weight:normal;margin-top:6px}
+  .old-paper p{font-family:'Courier New',monospace;font-size:12.5px;line-height:1.8;color:#4a3a2a;text-align:left;margin-top:10px}
+  .old-paper .paper-sign{font-family:Georgia,serif;font-style:italic;font-size:15px;text-align:right;color:#7a4a5a;margin-top:14px}
+  .tape-piece{position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-2deg);width:90px;height:22px;background:rgba(255,240,180,.75);border-left:1px dashed rgba(0,0,0,.15);border-right:1px dashed rgba(0,0,0,.15);box-shadow:0 2px 5px rgba(0,0,0,.1);z-index:5}
+  .btn{background:#2F4A3A;color:#fff;border:none;padding:12px 24px;border-radius:30px;margin-top:18px;cursor:pointer}
+  .music-bar{display:flex;align-items:center;gap:12px;background:#FFFDF5;padding:12px 14px;border-radius:30px;margin-top:18px;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+  .music-bar b{font-size:13px;display:block}
+  .music-bar span{font-size:11px;color:#888}
+  .music-btn{width:42px;height:42px;border-radius:50%;background:#B84A6A;color:#fff;border:none;font-size:16px;cursor:pointer;margin-left:auto;flex-shrink:0}
+  #s4{background:#1A0F1A;color:#fff;padding:24px;overflow-y:auto}
+  .letter-box{background:#FFFDF5;color:#333;padding:24px;border-radius:10px;text-align:left;width:100%;max-width:480px;margin:auto}
+  .letter-box h2{font-size:22px;color:#7a4a5a}
+  .letter-box p{font-size:14px;line-height:1.7;margin-top:10px;color:#444}
 </style>
 </head>
 <body>
-<div id="openScreen" onclick="openGift()">
-<span class="gift">🎁</span>
-<h1>You have a surprise!</h1>
-<p>Someone sent you a birthday greeting 💌</p>
-<button class="tap-btn">Tap to Open ❤️</button>
+
+<div class="screen active" id="s1" onclick="openEnv()">
+  <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#5a4a3a;margin-bottom:24px">For Christine Irish • From Allen</div>
+  <div class="env-wrap" id="envWrap">
+    <div class="env-body"></div>
+    <div class="env-flap"></div>
+    <div class="env-seal"></div>
+  </div>
+  <div class="tap-open">Tap to open</div>
+  <div style="font-size:11px;color:#999;margin-top:8px" id="status1">♫ Always - Daniel Caesar - Autoplay</div>
+  <button class="more-btn" onclick="event.stopPropagation();go(4)"><span>♥</span> There's more here</button>
 </div>
-<div id="mainScreen">
-<div class="card">
-<div style="font-size:45px">🎈 🎈 🎈</div>
-<div class="title">Happy<br>Birthday!</div>
-<div class="name">🎂 Cirztine 🎂</div>
-<div class="cake">🎂</div>
-<div class="message">
-Happy Birthday, Cirztine! 🎉<br><br>
-Wishing you all the best, good health, and more blessings to come. Stay happy, stay pretty, and enjoy your special day! 🥳💖
+
+<div class="screen" id="s2">
+  <video class="bloom-video" id="bloomVideo" src="bloom.mp4" muted playsinline preload="auto"></video>
+  <div class="fade-overlay" id="fadeOverlay"></div>
+  <button class="more-btn" onclick="go(4)"><span>♥</span> There's more here</button>
 </div>
-<p style="color:#888">- From Allen -</p>
+
+<div class="screen" id="s3">
+  <div class="songs-content">
+    <div class="top-small">For Christine Irish &nbsp; From Allen</div>
+    <h1>Happy Birthday<br><b>Christine Irish!</b> </h1>
+    <div class="subtitle">A song for you on your special day</div>
+    <div class="old-paper">
+      <div class="tape-piece"></div>
+      <div class="paper-top">✎ &nbsp; A Letter For You &nbsp; ✎</div>
+      <h3>Happy Birthday, Christine!</h3>
+      <p>
+      It took courage for me to greet you, even though maulaw ko saimo, hehe. But I really wanted you to know this on your special day.<br><br>
+      I just want to say that happy ko sa tanan nga na achieve nimo ron. You deserve it, Christine. Nakita nako imong effort, imong pagpaningkamot, ug kung unsa ka ka strong bisan lisod usahay. Proud kaayo ko saimo, bisan layo lang ko nga nagtan-aw.<br><br>
+      Ug bagay kaayo saimo ang color sa imong buhok, hehe. Bagay gyud kaayo saimo, samot ka nga nigwapa. Every time nga makita tika, murag mas mohayag akong adlaw.<br><br>
+      Wishing you a healthy life, good mental health, and good emotional health. I hope dili ka kapuyon, I hope daghan ka'g rason nga mo-smile every day, ug I hope naay mo care saimo pareha sa pag care nimo sa uban.<br><br>
+      And I hope nga unsay imong pangandoy sa kinabuhi, ma-achieve nimo. Tanan  imong dreams, imong goals, ug imong mga plano. I know makaya nimo kay achiever man ka, ug I know nga magpadayon ka nga achiever karong college.<br><br>
+      Last but not the least, I hope nga magpadayon ka nga achiever karong college. Padayon lang, Christine. Ayaw undang ug pangandoy. Naa ra ko diri, always rooting for you, always proud of you.<br><br>
+      Happy Birthday once again. You are special, you are loved, and you are appreciated more than you know. 🎂
+      </p>
+      <div class="paper-sign">- With love,<br><b>Allen</b></div>
+    </div>
+        <div class="music-bar">
+      <div><b>Always - Chorus</b><span id="musicStatus">Daniel Caesar • Autoplay</span></div>
+      <button class="music-btn" id="musicBtn" onclick="toggleMusic()">⏸</button>
+    </div>
+    <div style="text-align:center"><button class="btn" onclick="go(4)">There's more here →</button></div>
+  </div>
+  <button class="more-btn" onclick="go(4)"><span>♥</span> There's more here</button>
 </div>
+
+<div class="screen" id="s4">
+  <div class="letter-box">
+    <div style="font-size:10px;letter-spacing:2px;color:#888">A BIRTHDAY LETTER FOR YOU</div>
+    <h2 style="margin-top:8px">Dear Christine Irish,</h2>
+    <p>Happy Birthday! 🎂</p>
+    <p>It took courage for me to greet you, even though maulaw ko saimo. But today, I choose to be brave kay deserve nimo nga ma-greet ug deserve nimo nga mahibaw-an kung unsa ka ka-special.</p>
+    <p>I just want to say that happy ko sa tanan nga na-achieve nimo ron. Ug bagay kaayo saimo ang color sa imong buhok, hehe. Samot ka nga nigwapa, samot ka nga nihayag.</p>
+    <p>Wishing you a healthy life, good mental health, and good emotional health. I hope nga unsay imong pangandoy sa kinabuhi, ma-achieve nimo. And I hope nga magpadayon ka nga achiever karong college — kay I know, kaya kaayo nimo.</p>
+    <p>Padayon lang, Christine. Ayaw kalimot nga naay usa ka tao diri nga always proud saimo, always nag pray para saimo, ug always nag hope nga happy ka.</p>
+    <p>You are loved more than you know.</p>
+    <p style="text-align:right;font-style:italic;color:#888">- With love,<br><b>Allen</b></p>
+  </div>
+  <button class="btn" onclick="go(1)">← Back to envelope</button>
 </div>
+
+<audio id="myAudio" src="always.mp3" autoplay loop preload="auto" playsinline></audio>
+
 <script>
-function openGift(){document.getElementById('openScreen').style.display='none';document.getElementById('mainScreen').style.display='block';makeConfetti();setInterval(makeConfetti,2500)}
-function makeConfetti(){const e=['🎉','🎊','💖','✨','🎈','🧁','⭐'];for(let i=0;i<40;i++){const c=document.createElement('div');c.className='confetti';c.innerHTML=e[Math.floor(Math.random()*e.length)];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(Math.random()*2+2)+'s';c.style.fontSize=(Math.random()*15+15)+'px';document.body.appendChild(c);setTimeout(()=>{c.remove()},4000)}}
+const audio=document.getElementById('myAudio');
+let isPlaying=false;
+const CHORUS_START = 52;
+function playMusic(){
+  try{ audio.currentTime = CHORUS_START; }catch(e){}
+  audio.muted = false; audio.volume = 1;
+  return audio.play().then(()=>{
+    isPlaying=true;
+    document.getElementById('musicBtn').innerText='⏸';
+    document.getElementById('musicStatus').innerText='Daniel Caesar • Chorus Playing 🎵';
+    document.getElementById('status1').innerText='♫ Now Playing: Chorus - Baby, baby... 🎵';
+  }).catch(()=>{});
+}
+function toggleMusic(){
+  if(isPlaying){ audio.pause(); isPlaying=false; document.getElementById('musicBtn').innerText='▶'; document.getElementById('musicStatus').innerText='Daniel Caesar • Paused'; }
+  else{ playMusic(); }
+}
+let autoTry = setInterval(()=>{ if(isPlaying){ clearInterval(autoTry); return; } playMusic().then(()=>{ if(isPlaying) clearInterval(autoTry); }); }, 500);
+window.addEventListener('load', playMusic);
+['click','touchstart','touchend','scroll','mousemove','keydown'].forEach(ev=>{ document.addEventListener(ev, ()=>{ if(!isPlaying) playMusic(); }, {passive:true}); });
+audio.addEventListener('timeupdate', ()=>{ if(audio.currentTime > 140){ audio.currentTime = CHORUS_START; } });
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  window.scrollTo(0,0);
+  if(n===1){ document.getElementById('envWrap').classList.remove('open'); }
+  if(n===3 || n===4){
+    const v=document.getElementById('bloomVideo');
+    v.pause(); v.currentTime=0; v.classList.remove('fading');
+    document.getElementById('fadeOverlay').classList.remove('show');
+  }
+}
+function smoothToPaper(){
+  const video=document.getElementById('bloomVideo');
+  const overlay=document.getElementById('fadeOverlay');
+  video.classList.add('fading');
+  overlay.classList.add('show');
+  setTimeout(()=>{
+    go(3);
+    video.pause();
+    video.currentTime=0;
+  }, 1000);
+}
+function openEnv(){
+  playMusic();
+  document.getElementById('envWrap').classList.add('open');
+  setTimeout(()=>{
+    go(2);
+    const v=document.getElementById('bloomVideo');
+    v.currentTime=0;
+    v.classList.remove('fading');
+    document.getElementById('fadeOverlay').classList.remove('show');
+    v.play();
+    setTimeout(smoothToPaper, 3400);
+  }, 800);
+  setTimeout(()=>{ if(document.getElementById('s2').classList.contains('active')) smoothToPaper(); }, 5200);
+}
 </script>
 </body>
 </html>
